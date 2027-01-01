@@ -1,353 +1,231 @@
-
-
 <!DOCTYPE html>
-
 <html lang="da">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Service PJ - Tilbudsberegner</title>
-
+<title>Tilbudsberegner – Service v/Peter Jensen</title>
 <style>
-
-* {
-
-  box-sizing: border-box;
-
-}
-
-body {
-
-  font-family: Arial, sans-serif;
-
-  background: #f3f5f7;
-
-  padding: 15px;
-
-  margin: 0;
-
-  color: #222;
-
-}
-
-main {
-
-  max-width: 500px;
-
-  margin: auto;
-
-}
-
-h1 {
-
-  text-align: center;
-
-  font-size: 25px;
-
-}
-
-.card {
-
-  background: white;
-
-  padding: 18px;
-
-  border-radius: 12px;
-
-  margin-bottom: 14px;
-
-  box-shadow: 0 2px 6px #0001;
-
-}
-
-label {
-
-  display: block;
-
-  font-weight: bold;
-
-  margin: 14px 0 6px;
-
-}
-
-input {
-
-  width: 100%;
-
-  padding: 12px;
-
-  border: 1px solid #ccc;
-
-  border-radius: 8px;
-
-  font-size: 17px;
-
-}
-
-button {
-
-  width: 100%;
-
-  padding: 14px;
-
-  margin-top: 12px;
-
-  border: 0;
-
-  border-radius: 8px;
-
-  background: #237b45;
-
-  color: white;
-
-  font-size: 17px;
-
-  font-weight: bold;
-
-}
-
-.reset {
-
-  background: #555;
-
-}
-
-.result {
-
-  font-size: 18px;
-
-  line-height: 1.8;
-
-}
-
-.total {
-
-  font-size: 23px;
-
-  font-weight: bold;
-
-  color: #237b45;
-
-  border-top: 2px solid #ddd;
-
-  padding-top: 12px;
-
-}
-
-.small {
-
-  color: #666;
-
-  font-size: 13px;
-
-}
-
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif; background: #f3f5f7; padding: 15px;
+    margin: 0; color: #222;
+  }
+  main { max-width: 650px; margin: auto; }
+  h1 { text-align: center; font-size: 28px; margin: 22px 0 8px; }
+  .brand { text-align: center; margin: 0 0 22px; font-size: 18px; }
+  .card {
+    background: white; padding: 20px; border-radius: 16px;
+    margin-bottom: 16px; box-shadow: 0 2px 8px #0000000d;
+  }
+  h2 { font-size: 22px; margin: 4px 0 18px; }
+  label { display: block; font-weight: bold; margin: 14px 0 6px; }
+  input, textarea {
+    width: 100%; padding: 13px; border: 1px solid #ccc;
+    border-radius: 9px; font-size: 17px; background: white; color: #222;
+  }
+  textarea { min-height: 82px; resize: vertical; }
+  .hint { color: #666; font-size: 14px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .grid > div { min-width: 0; width: 100%; }
+  .grid input { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; display: block; appearance: none; -webkit-appearance: none; }
+  .result { font-size: 17px; line-height: 1.8; }
+  .result-row { display: flex; justify-content: space-between; gap: 12px; }
+  .result-row strong { text-align: right; white-space: nowrap; }
+  hr { border: 0; border-top: 1px solid #ddd; margin: 12px 0; }
+  .total {
+    font-size: 23px; font-weight: bold; color: #237b45;
+    border-top: 2px solid #ddd; padding-top: 14px; margin-top: 12px;
+  }
+  .total strong { display: block; font-size: 29px; margin-top: 5px; }
+  button {
+    width: 100%; padding: 15px; margin-top: 12px; border: 0;
+    border-radius: 9px; background: #237b45; color: white;
+    font-size: 17px; font-weight: bold; cursor: pointer;
+  }
+  button.secondary { background: #555; }
+  button.light { background: #e9edf0; color: #222; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .actions button { margin-top: 0; }
+  .small { color: #666; font-size: 13px; text-align: center; margin: 20px 0 6px; }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: 1fr; }
+    .result-row { font-size: 16px; }
+    .card { padding: 17px; }
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    main { max-width: none; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    .no-print { display: none !important; }
+    input, textarea { border: 0; border-bottom: 1px solid #ddd; padding: 4px 0; }
+    h1 { margin-top: 0; }
+  }
 </style>
-
 </head>
-
 <body>
-
 <main>
+  <h1>Tilbudsberegner</h1>
+  <p class="brand"><strong>Service v/Peter Jensen</strong></p>
 
-<h1>Tilbudsberegner</h1>
+  <section class="card">
+    <h2>Kunde og opgave</h2>
+    <label for="customer">Kundens navn</label>
+    <input id="customer" type="text" placeholder="Indtast kundens navn">
+    <label for="address">Adresse</label>
+    <input id="address" type="text" placeholder="Indtast opgavens adresse">
+    <label for="description">Beskrivelse af arbejdet</label>
+    <textarea id="description" placeholder="Beskriv kort, hvad tilbuddet omfatter"></textarea>
+    <div class="grid">
+      <div>
+        <label for="offerDate">Tilbudsdato</label>
+        <input id="offerDate" type="date">
+      </div>
+      <div>
+        <label for="validDays">Tilbud gælder i (dage)</label>
+        <input id="validDays" type="number" min="1" value="14">
+      </div>
+    </div>
+  </section>
 
-<p style="text-align:center">
+  <section class="card">
+    <h2>Arbejde og kørsel</h2>
+    <label for="hours">Arbejdstimer</label>
+    <input id="hours" type="number" value="5" min="0" step="0.25">
+    <label for="drive">Kørselstimer</label>
+    <input id="drive" type="number" value="1" min="0" step="0.25">
+    <label for="rate">Timepris ekskl. moms (kr.)</label>
+    <input id="rate" type="number" value="420" min="0" step="0.01">
+    <p class="hint">Kørsel beregnes med samme timepris som arbejdet. Ret timerne eller timeprisen efter behov.</p>
+  </section>
 
-<strong>Service v/Peter Jensen</strong>
+  <section class="card">
+    <h2>Materialer</h2>
+    <label for="materials">Materialernes indkøbspris (kr.)</label>
+    <input id="materials" type="number" value="0" min="0" step="0.01">
+    <p class="hint">Materialer tillægges automatisk 40 %.</p>
+  </section>
 
-</p>
+  <section class="card">
+    <h2>Øvrige udgifter</h2>
+    <label for="expenses">Andre udgifter ekskl. moms (kr.)</label>
+    <input id="expenses" type="number" value="0" min="0" step="0.01">
+  </section>
 
-<div class="card">
-
-<h3>Arbejde</h3>
-
-<label>Arbejdstimer</label>
-
-<input id="hours" type="number" value="5" min="0" step="0.25">
-
-<label>Kørselstimer</label>
-
-<input id="drive" type="number" value="1" min="0" step="0.25">
-
-<label>Timepris ekskl. moms (kr.)</label>
-
-<input id="rate" type="number" value="420" min="0">
-
-</div>
-
-<div class="card">
-
-<h3>Materialer</h3>
-
-<label>Materialernes indkøbspris (kr.)</label>
-
-<input id="materials" type="number" value="0" min="0" step="0.01">
-
-<p class="small">
-
-Materialer tillægges automatisk 40 %.
-
-</p>
-
-</div>
-
-<div class="card">
-
-<h3>Øvrige udgifter</h3>
-
-<label>Andre udgifter ekskl. moms (kr.)</label>
-
-<input id="expenses" type="number" value="0" min="0" step="0.01">
-
-</div>
-
-<div class="card">
-
-<h3>Tilbudsberegning</h3>
-
-<div class="result">
-
-<div>Arbejde: <strong id="workResult">0,00 kr.</strong></div>
-
-<div>Materialer inkl. tillæg: <strong id="materialResult">0,00 kr.</strong></div>
-
-<div>Øvrige udgifter: <strong id="expenseResult">0,00 kr.</strong></div>
-
-<hr>
-
-<div>Subtotal ekskl. moms: <strong id="subtotal">0,00 kr.</strong></div>
-
-<div>Moms 25 %: <strong id="vat">0,00 kr.</strong></div>
-
-<div class="total">
-
-I alt inkl. moms:
-
-<div id="total">0,00 kr.</div>
-
-</div>
-
-</div>
-
-<button onclick="copyPrice()">Kopier tilbudspris</button>
-
-<button class="reset" onclick="resetForm()">Nulstil beregning</button>
-
-</div>
-
+  <section class="card">
+    <h2>Tilbudsberegning</h2>
+    <div class="result">
+      <div class="result-row"><span>Arbejde:</span><strong id="workResult">0,00 kr.</strong></div>
+      <div class="result-row"><span>Kørsel:</span><strong id="driveResult">0,00 kr.</strong></div>
+      <div class="result-row"><span>Materialer inkl. tillæg:</span><strong id="materialResult">0,00 kr.</strong></div>
+      <div class="result-row"><span>Øvrige udgifter:</span><strong id="expenseResult">0,00 kr.</strong></div>
+      <hr>
+      <div class="result-row"><span>Subtotal ekskl. moms:</span><strong id="subtotal">0,00 kr.</strong></div>
+      <div class="result-row"><span>Moms 25 %:</span><strong id="vat">0,00 kr.</strong></div>
+      <div class="total">I alt inkl. moms:<strong id="total">0,00 kr.</strong></div>
+    </div>
+    <div class="no-print actions" style="margin-top:18px">
+      <button type="button" onclick="printOffer()">Gem / udskriv tilbud som PDF</button>
+      <button type="button" class="light" onclick="copyOffer()">Kopier tilbudstekst</button>
+    </div>
+    <button type="button" class="secondary no-print" onclick="resetForm()">Nulstil beregning</button>
+  </section>
+  <p class="small">Service v/Peter Jensen · Tilbudsberegner</p>
 </main>
 
 <script>
-
 const fields = ["hours", "drive", "rate", "materials", "expenses"];
-
 function number(id) {
-
   return Math.max(0, Number(document.getElementById(id).value) || 0);
-
 }
-
 function money(value) {
-
   return value.toLocaleString("da-DK", {
-
-    minimumFractionDigits: 2,
-
-    maximumFractionDigits: 2
-
+    minimumFractionDigits: 2, maximumFractionDigits: 2
   }) + " kr.";
-
 }
-
 function calculate() {
-
-  const hours = number("hours");
-
-  const drive = number("drive");
-
-  const rate = number("rate");
-
-  const materials = number("materials");
-
+  const work = number("hours") * number("rate");
+  const driving = number("drive") * number("rate");
+  const materialTotal = number("materials") * 1.40;
   const expenses = number("expenses");
-
-  const work = (hours + drive) * rate;
-
-  const materialTotal = materials * 1.40;
-
-  const subtotal = work + materialTotal + expenses;
-
+  const subtotal = work + driving + materialTotal + expenses;
   const vat = subtotal * 0.25;
-
   const total = subtotal + vat;
-
   document.getElementById("workResult").textContent = money(work);
-
+  document.getElementById("driveResult").textContent = money(driving);
   document.getElementById("materialResult").textContent = money(materialTotal);
-
   document.getElementById("expenseResult").textContent = money(expenses);
-
   document.getElementById("subtotal").textContent = money(subtotal);
-
   document.getElementById("vat").textContent = money(vat);
-
   document.getElementById("total").textContent = money(total);
-
 }
-
-function copyPrice() {
-
-  const total = document.getElementById("total").textContent;
-
-  navigator.clipboard.writeText(
-
-    "Tilbud fra Service v/Peter Jensen\n" +
-
-    "Samlet pris inkl. moms: " + total
-
-  ).then(() => {
-
-    alert("Tilbudsprisen er kopieret");
-
-  }).catch(() => {
-
-    alert("Kunne ikke kopiere prisen");
-
-  });
-
+function offerText() {
+  const customer = document.getElementById("customer").value.trim() || "Ikke angivet";
+  const address = document.getElementById("address").value.trim() || "Ikke angivet";
+  const description = document.getElementById("description").value.trim() || "Ikke angivet";
+  const date = document.getElementById("offerDate").value || "Ikke angivet";
+  const valid = number("validDays");
+  return [
+    "TILBUD – Service v/Peter Jensen",
+    "Kunde: " + customer,
+    "Adresse: " + address,
+    "Tilbudsdato: " + date,
+    "Tilbud gælder i: " + valid + " dage",
+    "Opgave: " + description,
+    "",
+    "Arbejde: " + document.getElementById("workResult").textContent,
+    "Kørsel: " + document.getElementById("driveResult").textContent,
+    "Materialer inkl. 40 % tillæg: " + document.getElementById("materialResult").textContent,
+    "Øvrige udgifter: " + document.getElementById("expenseResult").textContent,
+    "Subtotal ekskl. moms: " + document.getElementById("subtotal").textContent,
+    "Moms 25 %: " + document.getElementById("vat").textContent,
+    "I alt inkl. moms: " + document.getElementById("total").textContent
+  ].join("\n");
 }
-
+function copyOffer() {
+  const text = offerText();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => alert("Tilbudsteksten er kopieret."),
+      () => fallbackCopy(text)
+    );
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  try { document.execCommand("copy"); alert("Tilbudsteksten er kopieret."); }
+  catch (e) { alert("Kopiering kunne ikke gennemføres på denne enhed."); }
+  area.remove();
+}
+function printOffer() {
+  window.print();
+}
+function localDate() {
+  const d = new Date();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${month}-${day}`;
+}
 function resetForm() {
-
+  document.getElementById("customer").value = "";
+  document.getElementById("address").value = "";
+  document.getElementById("description").value = "";
+  document.getElementById("offerDate").value = localDate();
+  document.getElementById("validDays").value = 14;
   document.getElementById("hours").value = 5;
-
   document.getElementById("drive").value = 1;
-
   document.getElementById("rate").value = 420;
-
   document.getElementById("materials").value = 0;
-
   document.getElementById("expenses").value = 0;
-
   calculate();
-
 }
-
-fields.forEach(id => {
-
-  document.getElementById(id).addEventListener("input", calculate);
-
-});
-
+fields.forEach(id => document.getElementById(id).addEventListener("input", calculate));
+document.getElementById("offerDate").value = localDate();
 calculate();
-
 </script>
-
 </body>
-
 </html>
